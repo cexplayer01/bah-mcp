@@ -1,0 +1,16 @@
+# Smithery manifest for the hosted Primed Harness MCP server (bah-mcp).
+# Remote server: no local process to start — clients connect to the URL.
+startCommand:
+  type: http
+  url: https://boundedagentharness.com/mcp
+  headers:
+    Authorization: "Bearer ${access_token}"
+  configSchema:
+    type: object
+    properties:
+      access_token:
+        type: string
+        description: "Personal access token minted once by the signed-in owner in the workspace Connect-your-AI panel at boundedagentharness.com. The bah_about and research tools work without it; workspace tools require it."
+    required: []
+  exampleConfig:
+    access_token: "bah_pat_…"
